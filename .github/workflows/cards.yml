@@ -1,0 +1,34 @@
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/cards.yml"
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: self-hosted
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Generate SVG cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/gencards.mjs
+      - name: Commit updated cards
+        run: |
+          git config user.name "sudo-Penguin-Lalala"
+          git config user.email "contact@nnt25.io.vn"
+          git add cards/
+          git diff --cached --quiet || git commit -m "update profile cards"
+          git push
