@@ -40,3 +40,5 @@
   <img alt="Recent public GitHub activity." src="./cards/recent-dark.svg" width="100%">
 </picture>
 </p>
+
+<img alt="Profile views" src="https://views.nnt25.io.vn/" width="100%">
